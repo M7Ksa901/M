@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ركن الألعاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a2b;--card:#1b2a42;--ink:#f4efe3;--mut:#a7b6cc;--pri:#f5b942;--ok:#22a06b;--bad:#e5484d;--line:#2f4466;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(70% 45% at 100% 0%,rgba(37,99,235,.45),transparent 70%),radial-gradient(70% 45% at 0% 0%,rgba(220,38,38,.45),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:Tajawal,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:6px 0 4px;font-size:30px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 20px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 8px;text-align:center;font:inherit;color:inherit;cursor:pointer}
+.cat:active{transform:scale(.97)}
+.cat b{display:block;font-size:19px;margin-top:6px}
+.cat span.e{font-size:40px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.btn{background:var(--pri);color:#2a1c02;box-shadow:0 3px 0 rgba(0,0,0,.35);border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.r{background:var(--bad)}
+.btn:disabled{opacity:.4}
+.msg{background:var(--card);border:2px dashed var(--pri);border-radius:14px;padding:12px;text-align:center;margin-bottom:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media(max-width:480px){.c{padding:7px 1px;border-radius:10px}.c .e{font-size:22px}.c .n{font-size:10px}}
+.c{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font:inherit;color:inherit;cursor:pointer;position:relative}
+.c .e{font-size:30px;display:block}
+.c .n{font-size:12.5px;font-weight:700;display:block;margin-top:4px;line-height:1.2}
+.c.out{opacity:.25;filter:grayscale(1);text-decoration:line-through}
+.c.sel{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri)}
+.me{background:var(--card);border:2px solid var(--pri);border-radius:14px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+details li{margin:6px 0;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.box{background:var(--card);border-radius:20px;padding:24px;text-align:center;max-width:340px;width:100%}
+.box .big{font-size:64px}
+.row{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.hide{display:none}.log{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;min-height:60px;font-size:14px}.log div{margin:4px 0}input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);flex:1;min-width:0}
+.w{min-height:60px;display:flex;align-items:center;justify-content:center;padding:4px 2px}.w .n{margin:0;font-size:13px}
+.k-r{background:#e5484d;border-color:#e5484d;color:#fff}.k-b{background:#3b82f6;border-color:#3b82f6;color:#fff}.k-n{background:#d9d3b6;border-color:#d9d3b6;color:#2b2a22}.k-a{background:#111;border-color:#111;color:#fff}
+.w.dim{opacity:.55}.tm{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.tm b{padding:8px 14px;border-radius:12px;color:#fff}.tm .on{box-shadow:0 0 0 3px var(--pri)}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{border:2px solid var(--line);border-radius:16px;padding:10px;min-height:150px;background:var(--card)}.col h3{margin:0 0 8px}.col.b{border-color:#3b82f6}.col.r{border-color:#e5484d}.col>div{margin:4px 0}
+.cnw{max-width:1100px;padding-top:8px}.cnw .row{max-width:520px;margin-left:auto;margin-right:auto}
+.rot{display:none}.cnp{display:grid;grid-template-columns:170px 1fr 170px;gap:10px;align-items:start}
+.cnp .mid{min-width:0}.cnp .mid .msg{padding:6px;margin-bottom:8px;font-size:14px}.cnp .mid .row{margin-top:8px}.cnp .grid{gap:5px}.lob .col{min-height:180px}
+@media(orientation:portrait){.rot{display:block}.cnp{grid-template-columns:1fr 1fr}.cnp .mid{grid-column:1/-1;order:-1}}
+@media(orientation:landscape) and (max-height:520px){.cnw .w{min-height:40px}.cnw .w .n{font-size:12px}.cnw .bar{margin-bottom:6px}.cnp .col{font-size:12px;padding:6px}.cnw .msg{padding:5px 8px;margin-bottom:6px}.cnw .btn{padding:7px 12px}}
+h1{text-shadow:0 3px 0 rgba(0,0,0,.45);font-weight:800}.btn.r{color:#fff}.btn:active{transform:translateY(2px);box-shadow:none}
+.cat{color:#fff;border:0;box-shadow:0 5px 0 rgba(0,0,0,.4)}.cat span[style]{color:rgba(255,255,255,.85)!important}
+.cats .cat:nth-child(6n+1){background:linear-gradient(135deg,#8b5cf6,#4c1d95)}.cats .cat:nth-child(6n+2){background:linear-gradient(135deg,#ef4444,#7f1d1d)}.cats .cat:nth-child(6n+3){background:linear-gradient(135deg,#14b8a6,#115e59)}.cats .cat:nth-child(6n+4){background:linear-gradient(135deg,#f59e0b,#9a3412)}.cats .cat:nth-child(6n+5){background:linear-gradient(135deg,#22c55e,#14532d)}.cats .cat:nth-child(6n){background:linear-gradient(135deg,#ec4899,#831843)}
+.cats .cat.cncat{background:linear-gradient(100deg,#2563eb 49%,#0f1a2b 49% 51%,#dc2626 51%)}
+.w{background:linear-gradient(#f6edd9,#e6d8b5);border:2px solid #cbb98f;color:#2a2112;border-radius:8px;box-shadow:0 3px 0 #a99663,0 6px 10px rgba(0,0,0,.4);position:relative}
+.w .n{background:#fffaf0;border-radius:4px;padding:3px 4px;width:100%;color:#2a2112;font-weight:800;box-shadow:inset 0 0 0 1px #d8c9a3}
+.k-r{background:repeating-linear-gradient(45deg,#d63a3a 0 8px,#bf2a2a 8px 16px);border-color:#8f1d1d;box-shadow:0 3px 0 #7a1515}.k-b{background:repeating-linear-gradient(45deg,#2f6fe0 0 8px,#2258c0 8px 16px);border-color:#173f8f;box-shadow:0 3px 0 #11306e}
+.k-n{background:repeating-linear-gradient(45deg,#d2c29a 0 8px,#c4b385 8px 16px);border-color:#9d8b5c}.k-a{background:#111;border-color:#000;box-shadow:0 3px 0 #000}
+.k-r::after,.k-b::after{content:"🕵️";position:absolute;top:1px;left:3px;font-size:13px}.k-a::after{content:"☠️";position:absolute;top:1px;left:3px;font-size:13px}
+.kk-r{box-shadow:inset 0 0 0 5px #e04848,0 3px 0 #a99663,0 6px 10px rgba(0,0,0,.4)}.kk-b{box-shadow:inset 0 0 0 5px #3b82f6,0 3px 0 #a99663,0 6px 10px rgba(0,0,0,.4)}.kk-n{box-shadow:inset 0 0 0 5px #b8a674,0 3px 0 #a99663,0 6px 10px rgba(0,0,0,.4)}.kk-a{box-shadow:inset 0 0 0 5px #111,0 3px 0 #a99663,0 6px 10px rgba(0,0,0,.4)}
+.col.b{background:linear-gradient(160deg,#2f6fe0,#1b3f95);border-color:#7aa7ff;color:#fff}.col.r{background:linear-gradient(160deg,#e04848,#992020);border-color:#ff8f8f;color:#fff}.col h3{color:#fff}.col .btn.g{color:#fff;background:rgba(0,0,0,.3);border-color:transparent}
+.msg.t-r{background:#b3262d;border:2px solid #ff8f8f;color:#fff}.msg.t-b{background:#1f4fb5;border:2px solid #8fb4ff;color:#fff}
+.msg.clue{background:#f5b942;color:#2a1c02;border:0;font-size:18px}.msg.plate{font-size:26px;letter-spacing:6px;background:#f6edd9;color:#2a2112;border:0;box-shadow:0 3px 0 #a99663}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D={
+animals:{t:"حيوانات",e:"🦁",q:["هل يعيش في الماء؟","هل يطير؟","هل هو من آكلات اللحوم؟","هل له أربع أرجل؟","هل هو حيوان أليف؟","هل هو كبير الحجم؟","هل له فرو؟"],
+i:"🐶 كلب,🐱 قطة,🦁 أسد,🐘 فيل,🐒 قرد,🐧 بطريق,🦒 زرافة,🐍 ثعبان,🦅 نسر,🐬 دلفين,🐴 حصان,🐪 جمل,🐼 باندا,🦈 قرش,🐢 سلحفاة,🦓 حمار وحشي,🐸 ضفدع,🦉 بومة,🐰 أرنب,🐻 دب,🐊 تمساح,🦘 كنغر,🐨 كوالا,🦆 بطة,🐓 ديك,🐄 بقرة,🐑 خروف,🦋 فراشة,🐙 أخطبوط,🐺 ذئب"},
+foods:{t:"أكلات",e:"🍕",q:["هل هو حلو؟","هل يؤكل ساخنًا؟","هل هو وجبة رئيسية؟","هل فيه لحم أو دجاج؟","هل هو فاكهة أو خضار؟","هل يؤكل باليد؟","هل هو سريع التحضير؟"],
+i:"🍕 بيتزا,🍔 برجر,🍣 سوشي,🍝 معكرونة,🌮 تاكو,🍟 بطاطس,🍦 آيس كريم,🍫 شوكولاتة,🍎 تفاح,🍌 موز,🍉 بطيخ,🥗 سلطة,🍗 دجاج,🥙 شاورما,🍚 رز,🍩 دونات,🥞 بان كيك,🍿 فشار,🧀 جبن,🥚 بيض,🍇 عنب,🍓 فراولة,🥕 جزر,🌽 ذرة,🍞 خبز,🥐 كرواسون,🍜 نودلز,🌭 هوت دوغ,🍪 بسكويت,☕ قهوة"},
+games:{t:"ألعاب فيديو",e:"🎮",q:["هل هي لعبة جماعية أونلاين؟","هل تُلعب على الجوال؟","هل فيها قتال أو أسلحة؟","هل شخصيتها الرئيسية مشهورة؟","هل هي لعبة قديمة (قبل 2010)؟","هل هي لعبة عالم مفتوح؟","هل هي لعبة مجانية؟"],
+i:"⛏️ ماينكرافت,🪂 فورتنايت,🍄 ماريو,🟡 باك مان,🚀 أمونغ أس,⚽ فيفا,🗡️ زيلدا,⚡ بوكيمون,🧱 روبلوكس,🚗 GTA,🟦 تيتريس,🔫 كول أوف ديوتي,💨 سونيك,👑 كلاش رويال,🏃 صب واي سيرفرز,🐦 أنغري بيردز,🍳 ببجي,🏝️ أنيمال كروسينغ,🍬 كاندي كراش,🎯 فالورانت,🧙 ليج أوف ليجندز,🏎️ نيد فور سبيد,🧟 ريزدنت إيفل,🏗️ سيتيز سكايلاينز,🕹️ دونكي كونغ,🧩 بورتال,🌌 جنشن إمباكت,🛡️ هالو,🥊 ستريت فايتر,🐷 هاي داي"},
+anime:{t:"أنمي",e:"🍥",q:["هل بطلها ولد؟","هل فيها قتال وقوى خارقة؟","هل هي مدبلجة بالعربي؟","هل عدد حلقاتها أكثر من 100؟","هل هي للأطفال؟","هل فيها شخصيات تحمل سيفًا؟","هل هي رياضية؟"],
+i:"🍥 ناروتو,🏴‍☠️ ون بيس,🐉 دراغون بول,⚔️ هجوم العمالقة,📓 ديث نوت,🔍 كونان,🦸 ماي هيرو,🗡️ ديمون سلاير,💀 بليتش,🎯 هنتر × هنتر,🤖 دورايمون,⚽ كابتن ماجد,👹 جوجتسو كايسن,👁️ طوكيو غول,🔥 فيري تيل,🌙 سيلور مون,🏀 سلام دانك,👊 ون بنش مان,🏝️ عدنان ولينا,⚗️ الكيميائي المعدني,🐕 إنوياشا,🌸 ساكورا كاردكابتور,🧪 دكتور ستون,🤖 إيفانجيليون,🕵️ سباي × فاميلي,🏐 هايكيو,👑 كود غياس,🍀 بلاك كلوفر,🎮 سورد آرت أونلاين,💧 حياة سلايم"},
+series:{t:"مسلسلات",e:"📺",q:["هل هو مسلسل أجنبي؟","هل هو كوميدي؟","هل فيه جريمة أو أكشن؟","هل عدد مواسمه أكثر من 4؟","هل هو على نتفليكس؟","هل أحداثه في الماضي؟","هل فيه عنصر خيال أو خوارق؟"],
+i:"🦑 لعبة الحبار,🧪 بريكنق باد,🐲 لعبة العروش,☕ فريندز,🔦 سترانجر ثينغز,🎭 لا كاسا دي بابيل,🖤 ويدنزداي,👑 ذا كراون,🏘️ باب الحارة,😂 طاش ما طاش,🏢 ذا أوفيس,🕵️ شيرلوك,🍄 ذا لاست أوف أس,🎩 بيكي بلايندرز,🚀 ذا ماندالوريان,🍩 سيمبسونز,🧟 ذا ووكنغ ديد,🩺 هاوس,💸 أوزارك,🦄 هاو آي ميت يور مذر,🦸 ذا بويز,🛸 ريك ومورتي,💰 ناركوس,🧙‍♂️ ذا ويتشر,⏳ أوتلاندر,⚔️ فايكنغز,🤠 ويست وورلد,⚡ ذا فلاش,🛡️ المؤسس عثمان,🚀 ذا إكسبانس"},
+general:{t:"أشياء عامة",e:"🌍",q:["هل هو موجود في البيت؟","هل يحتاج كهرباء؟","هل يمكن حمله بيد واحدة؟","هل هو أكبر من الإنسان؟","هل هو من صنع الإنسان؟","هل يُستخدم يوميًا؟","هل يتحرك أو يطير؟"],
+i:"⚽ كرة,📱 جوال,🚗 سيارة,✈️ طائرة,🏠 بيت,📚 كتاب,⏰ ساعة,🌙 قمر,☀️ شمس,🌳 شجرة,💡 مصباح,🎸 غيتار,🔑 مفتاح,👓 نظارة,🚲 دراجة,🖥️ حاسوب,☂️ مظلة,🎈 بالون,🪑 كرسي,💎 ماسة,🎹 بيانو,🔔 جرس,📷 كاميرا,🧲 مغناطيس,🪞 مرآة,🛏️ سرير,🚪 باب,🔥 نار,🌊 موجة,⛰️ جبل"}
+};
+let S={cat:null,phase:"hub",pick:null,secret:null,out:new Set(),guess:false,modal:null};
+const $=document.getElementById("app");
+const items=k=>D[k].i.split(",").map(s=>{const p=s.indexOf(" ");return{e:s.slice(0,p),n:s.slice(p+1)}});
+function card(it,i,cls){return `<button class="c ${cls}" onclick="tap(${i})"><span class="e">${it.e}</span><span class="n">${it.n}</span></button>`}
+function render(){
+ let h="";
+ if(S.phase==="hub"){h=hubView()} else if(S.phase==="xlobby"||S.phase==="x"){h=xView()} else if(S.phase==="mafia"){h=mafiaView()} else if(S.phase==="cn"){h=cnView()} else if(S.phase==="lobby"||S.phase==="online"){h=onlineView()} else if(S.phase==="home"){
+  h=`<div class="bar"><button class="btn g" onclick="hub()">→ الألعاب</button></div><h1>🕵️ خمّن من هو؟</h1><p class="sub">اختر شخصية سرية، واسأل خصمك أسئلة بنعم أو لا حتى تكتشف شخصيته. اختر القسم:</p><div class="cats">`+
+  Object.keys(D).map(k=>`<button class="cat" onclick="go('${k}')"><span class="e">${D[k].e}</span><b>${D[k].t}</b></button>`).join("")+`</div><div class="row" style="margin-top:18px"><button class="btn" onclick="S.phase='lobby';render()">🌐 لعب أونلاين مع صديق (غرفة)</button></div>`;
+ } else {
+  const L=items(S.cat);
+  if(S.phase==="pick"){
+   h=`<div class="bar"><button class="btn g" onclick="home()">→ رجوع</button><b>${D[S.cat].e} ${D[S.cat].t}</b></div>
+   <div class="msg">اختر شخصيتك السرية (لا تُرِها لخصمك!)</div><div class="grid">`+
+   L.map((it,i)=>card(it,i,S.pick===i?"sel":"")).join("")+`</div>
+   <div class="row"><button class="btn g" onclick="S.pick=Math.floor(Math.random()*items(S.cat).length);render()">🎲 عشوائي</button><button class="btn" ${S.pick===null?"disabled":""} onclick="S.secret=S.pick;S.phase='play';render()">ابدأ اللعب</button></div>`;
+  } else {
+   const me=L[S.secret];
+   h=`<div class="bar"><button class="btn g" onclick="home()">→ الأقسام</button><b>${D[S.cat].e} ${D[S.cat].t}</b><button class="btn g" onclick="again()">🔄 جولة جديدة</button></div>
+   <div class="me"><span>شخصيتي: <b id="mine">••••</b></span><button class="btn g" onclick="reveal()">👁️ إظهار</button></div>
+   <details><summary>💡 أسئلة مقترحة</summary><ul>${D[S.cat].q.map(q=>`<li>${q}</li>`).join("")}</ul></details>
+   <div class="msg">${S.guess?"اضغط على الشخصية التي تظنها":"اضغط على البطاقة لشطبها أثناء الأسئلة"}</div>
+   <div class="grid">`+L.map((it,i)=>card(it,i,S.out.has(i)?"out":"")).join("")+`</div>
+   <div class="row"><button class="btn ${S.guess?"g":"r"}" onclick="S.guess=!S.guess;render()">${S.guess?"إلغاء التخمين":"🎯 جاهز للتخمين"}</button></div>`;
+  }
+ }
+ if(S.modal){const m=S.modal;h+=`<div class="modal"><div class="box"><div class="big">${m.e}</div><h2>${m.t}</h2><p>${m.p||""}</p><div class="row">${m.b}</div></div></div>`}
+ $.className="wrap"+(S.phase==="cn"?" cnw":"");$.innerHTML=h;
+}
+function go(k){S={cat:k,phase:"pick",pick:null,secret:null,out:new Set(),guess:false,modal:null};render()}
+function home(){S={cat:null,phase:"home",pick:null,secret:null,out:new Set(),guess:false,modal:null};render()}
+function again(){go(S.cat)}
+const MR={m:["🔪","مافيا"],d:["💉","طبيب"],t:["🕵️","محقق"],c:["🙂","مواطن"]};
+const MD={m:"أنت من المافيا! تقتلون لاعبًا كل ليلة، ولا تنكشفوا في النهار.",d:"أنت الطبيب! كل ليلة تختار لاعبًا لتنقذه من القتل.",t:"أنت المحقق! كل ليلة تسأل المشرف: هل هذا اللاعب مافيا؟",c:"أنت مواطن! اكتشف المافيا بالنقاش والتصويت."};
+let M=null;
+function mfStart(){M={st:"setup",n:6,roles:[],i:0,show:false,al:[],ph:"night",msg:"",rv:false,nt:1,win:null};S.phase="mafia";render()}
+function mfDeal(){const n=M.n,mc=Math.max(1,Math.round(n/4));let r=Array(mc).fill("m").concat(["d","t"]);while(r.length<n)r.push("c");for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}M.roles=r;M.al=r.map(()=>true);M.i=0;M.show=false;M.st="deal";render()}
+function mfWin(){let m=0,o=0;M.roles.forEach((r,i)=>{if(M.al[i]){r==="m"?m++:o++}});return m===0?"c":(m>=o?"m":null)}
+function mfNext(){M.show=false;M.i++;if(M.i>=M.n)M.st="game";render()}
+function mfNight(){const v=document.getElementById("mv").value,s=document.getElementById("ms").value;const vi=v===""?null:+v,si=s===""?null:+s;if(vi===null)M.msg="لم يمت أحد الليلة 🌙";else if(vi===si)M.msg="حاولت المافيا القتل لكن الطبيب أنقذ الضحية 💉 لم يمت أحد";else{M.al[vi]=false;M.msg="مات اللاعب "+(vi+1)+" 💀 وكان "+MR[M.roles[vi]][1]}const w=mfWin();if(w){M.st="end";M.win=w}else M.ph="day";render()}
+function mfTap(i){if(M.ph!=="day"||!M.al[i])return;S.modal={e:"⚖️",t:"إعدام اللاعب "+(i+1)+"؟",b:`<button class="btn r" onclick="mfKill(${i})">إعدام</button><button class="btn g" onclick="S.modal=null;render()">إلغاء</button>`};render()}
+function mfKill(i){S.modal=null;M.al[i]=false;M.msg="تم إعدام اللاعب "+(i+1)+" وكان "+MR[M.roles[i]][1]+" "+MR[M.roles[i]][0];const w=mfWin();if(w){M.st="end";M.win=w}else{M.ph="night";M.nt++}render()}
+function mafiaView(){
+ const back=`<div class="bar"><button class="btn g" onclick="hub()">→ الألعاب</button><b>🔪 مافيا</b></div>`;
+ if(M.st==="setup"){const mc=Math.max(1,Math.round(M.n/4));return back+`<div class="msg">عدد اللاعبين (المشرف شخص إضافي يدير اللعبة ويحمل هذا الجوال)</div><div class="row"><button class="btn g" onclick="M.n=Math.max(5,M.n-1);render()">−</button><b style="font-size:30px">${M.n}</b><button class="btn g" onclick="M.n=Math.min(15,M.n+1);render()">+</button></div><div class="msg" style="margin-top:14px">🔪 ${mc} مافيا · 💉 طبيب · 🕵️ محقق · 🙂 ${M.n-mc-2} مواطن</div><div class="row"><button class="btn" onclick="mfDeal()">وزّع الأدوار</button></div>`}
+ if(M.st==="deal"){if(!M.show)return back+`<div class="msg">مرّر الجوال إلى اللاعب رقم ${M.i+1}</div><div class="row"><button class="btn" onclick="M.show=true;render()">👁️ اعرض دوري</button></div>`;const r=M.roles[M.i];return back+`<div class="box" style="margin:0 auto"><div style="color:var(--mut)">اللاعب ${M.i+1}</div><div class="big">${MR[r][0]}</div><h2>${MR[r][1]}</h2><p>${MD[r]}</p><div class="row"><button class="btn" onclick="mfNext()">${M.i+1>=M.n?"ابدأ اللعبة":"أخفِ ومرّر للتالي"}</button></div></div>`}
+ const al=M.al,L=M.roles;
+ if(M.st==="end")return back+`<div class="box" style="margin:0 auto"><div class="big">${M.win==="m"?"🔪":"🎉"}</div><h2>${M.win==="m"?"فازت المافيا!":"فاز المواطنون!"}</h2><p>${M.msg}</p><div style="text-align:right">${L.map((r,i)=>`<div>${i+1}: ${MR[r][0]} ${MR[r][1]} ${al[i]?"":"💀"}</div>`).join("")}</div><div class="row"><button class="btn" onclick="mfStart()">جولة جديدة</button></div></div>`;
+ const op=extra=>`<option value="">— لا أحد —</option>`+L.map((r,i)=>al[i]?`<option value="${i}">لاعب ${i+1}</option>`:"").join("");
+ let h=back+`<div class="msg">${M.ph==="night"?"🌙 الليلة "+M.nt:"☀️ النهار"}${M.msg?"<br>"+M.msg:""}</div><div class="grid">`+L.map((r,i)=>`<button class="c ${al[i]?"":"out"}" onclick="mfTap(${i})"><span class="e">${al[i]?(M.rv?MR[r][0]:"🙂"):"💀"}</span><span class="n">${i+1}</span></button>`).join("")+`</div><div class="row"><button class="btn g" onclick="M.rv=!M.rv;render()">${M.rv?"🙈 إخفاء الأدوار":"👁️ إظهار الأدوار (للمشرف)"}</button></div>`;
+ if(M.ph==="night")h+=`<details open style="margin-top:12px"><summary>🌙 خطوات الليل</summary><ol><li>الجميع يغمضون أعينهم</li><li>المافيا تشير للضحية، ثم تغمض</li><li>الطبيب يشير لمن ينقذه</li><li>المحقق يسأل عن لاعب، وأجبه بإشارة</li></ol></details><div class="row"><label>الضحية <select id="mv">${op()}</select></label><label>المُنقَذ <select id="ms">${op()}</select></label></div><div class="row"><button class="btn" onclick="mfNight()">🌅 انتهت الليلة</button></div>`;
+ else h+=`<div class="msg" style="margin-top:12px">ناقشوا، ثم اضغط على اللاعب الذي صوّتوا على إعدامه</div><div class="row"><button class="btn g" onclick="M.ph='night';M.nt++;M.msg='';render()">تخطي التصويت</button></div>`;
+ return h;
+}
+function hub(){M=null;S={cat:null,phase:"hub",pick:null,secret:null,out:new Set(),guess:false,modal:null};render()}
+function hubView(){return `<h1>🎮 ركن الألعاب</h1><p class="sub">اختر لعبتك</p><div class="cats" style="grid-template-columns:1fr"><button class="cat" onclick="home()"><span class="e">🕵️</span><b>خمّن من هو؟</b><span style="color:var(--mut)">أسئلة بنعم أو لا · 6 أقسام · أونلاين</span></button><button class="cat" onclick="mfStart()"><span class="e">🔪</span><b>مافيا</b><span style="color:var(--mut)">لعبة جماعية بجهاز واحد</span></button><button class="cat" onclick="S.phase='xlobby';render()"><span class="e">🌃</span><b>مافيا أونلاين</b><span style="color:var(--mut)">محادثة وأدوار وتصويت مباشر</span></button><button class="cat cncat" onclick="cnStart()"><span class="e">🔐</span><b>كود نيمز</b><span style="color:var(--mut)">غرف أونلاين · فريقان · جواسيس</span></button></div>`}
+const XR={m:"🔪 مافيا",d:"💉 طبيب",p:"👮 شرطي",v:"🗳️ سياسي",c:"🙂 مواطن"};
+const XP={lobby:"⏳ الانتظار",night:"🌙 الليل",day:"☀️ النقاش",vote:"🗳️ التصويت",def:"🎤 الدفاع الأخير",lynch:"⚖️ حكم الإعدام",end:"🏁 انتهت"};
+let X=null,Q=null,H={},xt=null;
+const mid=Math.random().toString(36).slice(2,8);
+const xme=()=>X.pl.find(p=>p.id===mid);
+const xal=()=>X.pl.filter(p=>p.alive);
+const xnm=id=>{const p=X.pl.find(p=>p.id===id);return p?p.name:"?"};
+function xr(){ro();const l=document.getElementById("xl");if(l)l.scrollTop=l.scrollHeight}
+function lobbyPl(){const seen={};return Q.peers().filter(p=>p.presence&&p.presence.id).map(p=>({id:String(p.presence.id).slice(0,8),name:String(p.presence.name||"?").slice(0,12),alive:true})).filter(p=>!seen[p.id]&&(seen[p.id]=1))}
+function xsys(t){X.chat.push({k:"s",t});Q.emit("sys",{t});if(X.chat.length>80)X.chat.shift()}
+function xcan(){if(X.ph==="lobby")return true;const me=xme();if(!me)return false;if(!me.alive)return true;if(X.ph==="night")return X.role==="m";if(X.ph==="def")return X.vd===mid;return X.ph!=="end"}
+function xvis(c){if(c.k==="s")return true;const me=xme(),dead=me&&!me.alive;return c.ch==="day"||c.ch==="def"||(c.ch==="mafia"&&(X.role==="m"||dead))||(c.ch==="dead"&&dead)}
+async function enterX(code,host){
+ const nm=(document.getElementById("xn").value||"").trim().slice(0,12);
+ if(!nm){S.err="اكتب اسمك أولاً";render();return}
+ if(String(code).length!==4){S.err="اكتب رمزًا من 4 أرقام";render();return}
+ S.err="";let rm=null;try{rm=await claude.use("room")}catch(e){}
+ if(!rm){S.err="الغرفة غير متاحة: افتح اللعبة وأنت مسجّل الدخول في Claude.";render();return}
+ try{Q=await rm.join("m"+code)}catch(e){S.err="تعذّر دخول الغرفة";render();return}
+ X={code,host,name:nm,ph:"lobby",day:0,pl:[],role:null,mates:[],tend:0,chat:[],sel:null,vd:null,res:null};H={act:{},votes:{},lv:{},roles:{}};S.phase="x";
+ Q.presence({id:mid,name:nm});
+ Q.onPeers(()=>xr());
+ Q.on("st",m=>{if(m.isMe||X.host)return;const d=m.data||{};X.ph=d.ph;X.day=d.day;X.pl=d.pl||[];X.tend=Date.now()+(d.t||0)*1000;X.vd=d.vd;X.res=d.res;X.sel=null;xr()});
+ Q.on("sys",m=>{if(!m.isMe){X.chat.push({k:"s",t:String(m.data&&m.data.t||"").slice(0,150)});xr()}});
+ Q.on("role",m=>{const d=m.data||{};if(d.to===mid){X.role=d.role;X.mates=d.mates||[];xr()}});
+ Q.on("inv",m=>{const d=m.data||{};if(d.to===mid){X.chat.push({k:"s",t:"🔎 "+String(d.t).slice(0,80)});xr()}});
+ Q.on("chat",m=>{if(m.isMe)return;const d=m.data||{};X.chat.push({k:"c",n:String(d.n||"?").slice(0,12),ch:d.ch,t:String(d.t||"").slice(0,150)});xr()});
+ Q.on("act",m=>{if(X.host&&m.data)H.act[m.data.id]=m.data.target});
+ Q.on("vote",m=>{if(X.host&&m.data)H.votes[m.data.id]=m.data.target});
+ Q.on("lv",m=>{if(X.host&&m.data)H.lv[m.data.id]=!!m.data.y});
+ xt=setInterval(()=>{const e=document.getElementById("tm");if(e&&X&&X.tend>Date.now())e.textContent="⏱️ "+Math.ceil((X.tend-Date.now())/1000)},500);
+ xr();
+}
+function xleave(){clearInterval(xt);if(H.tm)clearTimeout(H.tm);try{Q.leave()}catch(e){}Q=null;X=null;hub()}
+function bc(){Q.emit("st",{ph:X.ph,day:X.day,pl:X.pl,t:Math.max(0,Math.round((X.tend-Date.now())/1000)),vd:X.vd,res:X.res})}
+function xgo(ph,s){X.ph=ph;X.tend=Date.now()+s*1000;X.sel=null;bc();xr();clearTimeout(H.tm);H.tm=setTimeout(xnext,s*1000)}
+function xstart(){const ps=lobbyPl();if(ps.length<4)return;X.pl=ps;const n=ps.length,mc=Math.max(1,Math.floor(n/4));let r=Array(mc).fill("m").concat(["d","p"]);if(n>=6)r.push("v");while(r.length<n)r.push("c");r.sort(()=>Math.random()-.5);H={act:{},votes:{},lv:{},roles:{}};ps.forEach((p,i)=>H.roles[p.id]=r[i]);const mf=ps.filter(p=>H.roles[p.id]==="m").map(p=>p.name);ps.forEach(p=>{const d={to:p.id,role:H.roles[p.id],mates:H.roles[p.id]==="m"?mf:[]};if(p.id===mid){X.role=d.role;X.mates=d.mates}else Q.emit("role",d)});X.day=0;xnight()}
+function xnight(){X.day++;X.vd=null;H.act={};xsys("🌙 بدأت الليلة "+X.day);xgo("night",25)}
+function xwin(){let m=0,o=0;X.pl.forEach(p=>{if(p.alive){H.roles[p.id]==="m"?m++:o++}});return m===0?"c":m>=o?"m":null}
+function xend(w){clearTimeout(H.tm);X.res={w,roles:H.roles};xsys(w==="m"?"🔪 فازت المافيا!":"🎉 فاز المواطنون!");X.ph="end";bc();xr()}
+function xnext(){const ph=X.ph,al=xal();
+ if(ph==="night"){const tc={};X.pl.forEach(p=>{const t=H.act[p.id];if(p.alive&&H.roles[p.id]==="m"&&t)tc[t]=(tc[t]||0)+1});const top=Object.keys(tc).sort((a,b)=>tc[b]-tc[a])[0];const doc=X.pl.find(p=>p.alive&&H.roles[p.id]==="d"),heal=doc&&H.act[doc.id];const pol=X.pl.find(p=>p.alive&&H.roles[p.id]==="p");
+  if(pol&&H.act[pol.id]){const t=H.act[pol.id],txt=xnm(t)+(H.roles[t]==="m"?": مافيا 🔪":": ليس مافيا ✅");if(pol.id===mid)X.chat.push({k:"s",t:"🔎 "+txt});else Q.emit("inv",{to:pol.id,t:txt})}
+  if(top&&top!==heal){X.pl.find(p=>p.id===top).alive=false;xsys("💀 قُتل "+xnm(top)+" هذه الليلة")}else xsys(top?"💉 أنقذ الطبيب الضحية! لم يمت أحد":"مرّت الليلة بهدوء");
+  const w=xwin();if(w)return xend(w);xsys("☀️ بدأ النهار، ناقشوا!");xgo("day",xal().length*15)}
+ else if(ph==="day"){H.votes={};xsys("🗳️ بدأ التصويت: اضغط على من تشك به");xgo("vote",15)}
+ else if(ph==="vote"){const tc={};Object.keys(H.votes).forEach(id=>{const v=H.votes[id],p=X.pl.find(p=>p.id===id);if(p&&p.alive&&v)tc[v]=(tc[v]||0)+(H.roles[id]==="v"?2:1)});const k=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]);if(!k.length||(k[1]&&tc[k[0]]===tc[k[1]])){xsys("لا إعدام اليوم (تعادل أو لا أصوات)");xnight()}else{X.vd=k[0];xsys("🎤 "+xnm(k[0])+" يدافع عن نفسه");xgo("def",15)}}
+ else if(ph==="def"){H.lv={};xsys("⚖️ هل تُعدم "+xnm(X.vd)+"؟");xgo("lynch",10)}
+ else if(ph==="lynch"){let y=0;Object.keys(H.lv).forEach(id=>{const p=X.pl.find(p=>p.id===id);if(p&&p.alive&&H.lv[id])y+=H.roles[id]==="v"?2:1});if(y>al.length/2){const p=X.pl.find(p=>p.id===X.vd);p.alive=false;xsys("⚖️ أُعدم "+p.name+" وكان "+XR[H.roles[p.id]]);const w=xwin();if(w)return xend(w)}else xsys("رُفض الإعدام، لن يُعدم أحد");xnight()}}
+function xtap(id){const me=xme();if(!me||!me.alive)return;const tg=X.pl.find(p=>p.id===id);if(!tg||!tg.alive)return;if(X.ph==="night"&&["m","d","p"].includes(X.role)){X.sel=id;Q.emit("act",{id:mid,target:id});xr()}else if(X.ph==="vote"){X.sel=id;Q.emit("vote",{id:mid,target:id});xr()}}
+function xly(y){X.sel=y;Q.emit("lv",{id:mid,y});xr()}
+function xsend(){const e=document.getElementById("qi"),t=e.value.trim().slice(0,150);if(!t||!xcan())return;const me=xme();let ch="day";if(me&&!me.alive)ch="dead";else if(X.ph==="night")ch="mafia";else if(X.ph==="def")ch="def";Q.emit("chat",{n:X.name,ch,t});X.chat.push({k:"c",n:X.name,ch,t});e.value="";xr()}
+function xView(){
+ if(S.phase==="xlobby")return `<div class="bar"><button class="btn g" onclick="hub()">→ الألعاب</button><b>🌃 مافيا أونلاين</b></div>${S.err?`<div class="msg">${S.err}</div>`:""}<div class="row"><input id="xn" placeholder="اسمك" maxlength="12"></div><div class="row"><button class="btn" onclick="enterX(String(Math.floor(1000+Math.random()*9000)),true)">إنشاء غرفة</button></div><div class="msg" style="margin-top:14px">أو ادخل برمز صديقك</div><div class="row"><input id="rc" inputmode="numeric" maxlength="4" placeholder="الرمز"><button class="btn" onclick="enterX(document.getElementById('rc').value.replace(/[^0-9]/g,''),false)">دخول</button></div>`;
+ const me=xme(),L=X.ph==="lobby"?lobbyPl():X.pl,ico=c=>({mafia:"🔪 ",dead:"💀 ",def:"🎤 ",day:""}[c]||"");
+ let h=`<div class="bar"><button class="btn g" onclick="xleave()">→ خروج</button><b>غرفة ${X.code}</b><span id="tm"></span></div><div class="msg">${XP[X.ph]}${X.day?" · اليوم "+X.day:""}${X.role?"<br>دورك: "+XR[X.role]+(X.mates.length?" · الفريق: "+esc(X.mates.join("، ")):""):""}</div><div class="grid">${L.map(p=>`<button class="c ${p.alive===false?"out":""} ${X.sel===p.id?"sel":""}" onclick="xtap('${p.id}')"><span class="e">${p.alive===false?"💀":"🙂"}</span><span class="n">${esc(p.name)}${p.id===mid?" (أنت)":""}</span></button>`).join("")}</div>`;
+ if(X.ph==="lobby")h+=X.host?`<div class="row"><button class="btn" ${L.length<4?"disabled":""} onclick="xstart()">ابدأ اللعبة (${L.length}/4 على الأقل)</button></div>`:`<div class="msg" style="margin-top:12px">بانتظار المضيف... اللاعبون: ${L.length}</div>`;
+ if(X.ph==="lynch"&&me&&me.alive)h+=`<div class="row"><button class="btn" style="background:var(--ok)" onclick="xly(true)">✅ أعدمه</button><button class="btn r" onclick="xly(false)">❌ أبقِه</button></div>`;
+ if(X.ph==="end"&&X.res)h+=`<div class="msg">${X.pl.map(p=>esc(p.name)+": "+XR[X.res.roles[p.id]]).join("<br>")}</div>`;
+ h+=`<div class="log" id="xl" style="max-height:220px;overflow:auto">${X.chat.filter(xvis).slice(-50).map(c=>c.k==="s"?`<div style="color:var(--pri)">${esc(c.t)}</div>`:`<div><b>${ico(c.ch)}${esc(c.n)}:</b> ${esc(c.t)}</div>`).join("")||"<div style='color:var(--mut)'>المحادثة فارغة</div>"}</div><div class="row"><input id="qi" maxlength="150" placeholder="${xcan()?"اكتب رسالة...":"لا يمكنك الكتابة الآن"}" ${xcan()?"":"disabled"} onkeydown="if(event.key==='Enter')xsend()"><button class="btn" onclick="xsend()">إرسال</button></div>`;
+ return h;
+}
+if(!window.claude){window.claude={use:async()=>({join:name=>new Promise((res,rej)=>{
+ const H={},pcb=[],P={};let pres={},pl=[],conns=[],me=null,hc=null,host=false,pr=null,done=false;
+ const deliver=(t,d,m)=>(H[t]||[]).forEach(f=>{try{f({data:d,isMe:m})}catch(e){}});
+ const setPl=l=>{pl=l.map(x=>({id:x.id,presence:x.p,isMe:x.id===me}));pcb.forEach(f=>f({peers:pl}))};
+ const bpl=()=>{const l=Object.keys(P).map(id=>({id,p:P[id]}));setPl(l);conns.forEach(c=>c.open&&c.send({pl:l}))};
+ const api={on:(t,f)=>{(H[t]=H[t]||[]).push(f)},onPeers:f=>pcb.push(f),
+  presence:p=>{pres=p;if(host){P[me]=p;bpl()}else if(hc&&hc.open)hc.send({pp:p})},
+  emit:(t,d)=>{deliver(t,d,true);const m={t,d,f:me};if(host)conns.forEach(c=>c.open&&c.send(m));else if(hc&&hc.open)hc.send(m)},
+  peers:()=>pl,leave:()=>{try{pr.destroy()}catch(e){}}};
+ const ok=()=>{if(!done){done=true;res(api)}};
+ setTimeout(()=>{if(!done){done=true;rej(new Error("timeout"))}},12000);
+ const hid="rcg"+name;
+ function asHost(){pr=new Peer(hid);pr.on("open",id=>{me=id;host=true;P[me]=pres;bpl();ok()});
+  pr.on("connection",c=>{conns.push(c);c.on("data",m=>{if(m.pp){P[c.peer]=m.pp;bpl()}else if(m.t){deliver(m.t,m.d,false);conns.forEach(o=>{if(o!==c&&o.open)o.send(m)})}});c.on("close",()=>{conns=conns.filter(o=>o!==c);delete P[c.peer];bpl()})});
+  pr.on("error",e=>{if(e.type==="unavailable-id"){try{pr.destroy()}catch(x){}asClient()}else if(!done){done=true;rej(e)}})}
+ function asClient(){pr=new Peer();pr.on("open",id=>{me=id;hc=pr.connect(hid,{reliable:true});hc.on("open",()=>{hc.send({pp:pres});ok()});hc.on("data",m=>{if(m.pl)setPl(m.pl);else if(m.t)deliver(m.t,m.d,false)})});pr.on("error",e=>{if(!done){done=true;rej(e)}})}
+ asHost();
+})})}}
+let R=null,O=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ro(){const e=document.getElementById("qi"),v=e?e.value:"",f=e&&document.activeElement===e;render();const n=document.getElementById("qi");if(n){n.value=v;if(f)n.focus()}}
+function leave(){if(R){try{R.leave()}catch(e){}}R=null;O=null;home()}
+async function enter(code,host,cat){
+ S.err="";let rm=null;try{rm=await claude.use("room")}catch(e){}
+ if(!rm){S.err="الغرفة غير متاحة: افتح اللعبة وأنت مسجّل الدخول في Claude.";render();return}
+ try{R=await rm.join("g"+code)}catch(e){S.err="تعذّر دخول الغرفة";render();return}
+ O={code,host,cat:cat||null,stage:"pick",pick:null,secret:null,out:new Set(),log:[],opp:false,oppReady:false,res:null,guess:false,cf:null,pend:false,lg:null};
+ S.phase="online";
+ R.on("ask",m=>{if(m.isMe)return;O.log.push({k:"q",t:String(m.data&&m.data.t||"").slice(0,120)});O.pend=true;ro()});
+ R.on("ans",m=>{if(m.isMe)return;O.log.push({k:"a",t:String(m.data&&m.data.t||"").slice(0,40)});ro()});
+ R.on("guess",m=>{if(m.isMe)return;const ok=O.secret!==null&&m.data&&m.data.i===O.secret;R.emit("gres",{ok});if(ok)O.res="lose";else O.log.push({k:"s",t:"خصمك خمّن خطأً 😄"});ro()});
+ R.on("gres",m=>{if(m.isMe)return;if(m.data&&m.data.ok)O.res="win";else{O.out.add(O.lg);O.log.push({k:"s",t:"تخمينك خاطئ ❌ وتم شطبها"})}ro()});
+ R.onPeers(c=>{const o=c.peers.filter(p=>!p.isMe);O.opp=o.length>0;O.oppReady=o.some(p=>p.presence&&p.presence.ready);const h=o.find(p=>p.presence&&p.presence.cat);if(h&&!O.cat&&D[h.presence.cat])O.cat=h.presence.cat;ro()});
+ if(host)R.presence({cat});
+ ro();
+}
+function mkRoom(k){enter(String(Math.floor(1000+Math.random()*9000)),true,k)}
+function joinRoom(){const c=(document.getElementById("rc").value||"").replace(/\D/g,"");if(c.length!==4){S.err="اكتب رمزًا من 4 أرقام";render();return}enter(c,false,null)}
+function oReady(){O.secret=O.pick;O.stage="play";R.presence(O.host?{ready:true,cat:O.cat}:{ready:true});ro()}
+function otap(i){if(O.res)return;if(O.stage==="pick"){O.pick=i;ro();return}if(O.guess){O.cf=i;ro();return}O.out.has(i)?O.out.delete(i):O.out.add(i);ro()}
+function oGuess(i){O.lg=i;O.guess=false;O.cf=null;R.emit("guess",{i});O.log.push({k:"s",t:"خمّنت: "+items(O.cat)[i].n+" ⏳"});ro()}
+function oAsk(){const e=document.getElementById("qi"),t=e.value.trim().slice(0,120);if(!t)return;R.emit("ask",{t});O.log.push({k:"me",t:"سؤالي: "+t});e.value="";ro()}
+function oAns(t){R.emit("ans",{t});O.log.push({k:"me",t:"أجبت: "+t});O.pend=false;ro()}
+function onlineView(){
+ if(S.phase==="lobby")return `<div class="bar"><button class="btn g" onclick="home()">→ رجوع</button><b>🌐 غرفة أونلاين</b></div>${S.err?`<div class="msg">${S.err}</div>`:""}<div class="msg">أنشئ غرفة: اختر القسم</div><div class="cats">${Object.keys(D).map(k=>`<button class="cat" onclick="mkRoom('${k}')"><span class="e">${D[k].e}</span><b>${D[k].t}</b></button>`).join("")}</div><div class="msg" style="margin-top:18px">أو ادخل غرفة صديقك برمزها</div><div class="row"><input id="rc" inputmode="numeric" maxlength="4" placeholder="الرمز"><button class="btn" onclick="joinRoom()">دخول</button></div>`;
+ const L=O.cat?items(O.cat):[];
+ let h=`<div class="bar"><button class="btn g" onclick="leave()">→ خروج</button><b>رمز الغرفة: ${O.code}</b><span>${O.opp?"🟢 صديقك متصل":"⏳ بانتظار صديقك"}</span></div>`;
+ if(!O.cat)return h+`<div class="msg">جارٍ الاتصال بالغرفة...</div>`;
+ h+=`<div class="msg">${D[O.cat].e} ${D[O.cat].t}</div>`;
+ if(O.stage==="pick")return h+`<div class="msg">اختر شخصيتك السرية</div><div class="grid">${L.map((it,i)=>card(it,i,O.pick===i?"sel":"")).join("")}</div><div class="row"><button class="btn" ${O.pick===null?"disabled":""} onclick="oReady()">جاهز</button></div>`;
+ h+=`<div class="me"><span>شخصيتي: <b>${L[O.secret].e} ${L[O.secret].n}</b></span></div>`;
+ if(!O.oppReady)h+=`<div class="msg">بانتظار أن يختار صديقك شخصيته...</div>`;
+ h+=`<div class="grid">${L.map((it,i)=>card(it,i,O.out.has(i)?"out":"")).join("")}</div><div class="log">${O.log.length?O.log.slice(-8).map(x=>`<div>${{q:"❓ خصمك: ",a:"💬 جواب خصمك: ",me:"",s:""}[x.k]}${esc(x.t)}</div>`).join(""):"<div style='color:var(--mut)'>اكتب سؤالك لخصمك (إجابته نعم أو لا)</div>"}</div>`;
+ if(O.pend)h+=`<div class="msg">أجب على سؤال خصمك:</div><div class="row"><button class="btn" style="background:var(--ok)" onclick="oAns('نعم ✅')">نعم</button><button class="btn r" onclick="oAns('لا ❌')">لا</button><button class="btn g" onclick="oAns('ربما 🤔')">ربما</button></div>`;
+ h+=`<div class="row"><input id="qi" placeholder="اكتب سؤالك..." maxlength="120"><button class="btn" onclick="oAsk()">إرسال</button></div><div class="row"><button class="btn ${O.guess?"g":"r"}" onclick="O.guess=!O.guess;ro()">${O.guess?"إلغاء التخمين":"🎯 جاهز للتخمين"}</button></div>`;
+ if(O.guess)h+=`<div class="msg">اضغط على البطاقة التي تظنها</div>`;
+ if(O.cf!==null)h+=`<div class="modal"><div class="box"><div class="big">${L[O.cf].e}</div><h2>تأكيد التخمين؟</h2><p><b>${L[O.cf].n}</b></p><div class="row"><button class="btn" onclick="oGuess(${O.cf})">خمّن</button><button class="btn g" onclick="O.cf=null;ro()">إلغاء</button></div></div></div>`;
+ if(O.res)h+=`<div class="modal"><div class="box"><div class="big">${O.res==="win"?"🏆":"😢"}</div><h2>${O.res==="win"?"أحسنت! فزت!":"خسرت! خصمك عرف شخصيتك"}</h2><div class="row"><button class="btn" onclick="leave()">رجوع للقائمة</button></div></div></div>`;
+ return h;
+}
+function reveal(){const m=document.getElementById("mine"),it=items(S.cat)[S.secret];m.textContent=m.textContent==="••••"?it.e+" "+it.n:"••••"}
+function tap(i){if(S.phase==="online"){otap(i);return}
+ const L=items(S.cat);
+ if(S.phase==="pick"){S.pick=i;render();return}
+ if(S.guess){
+  S.modal={e:L[i].e,t:"هل هذه شخصية خصمك؟",p:"<b>"+L[i].n+"</b><br>اسأل خصمك وأخبره بتخمينك",b:`<button class="btn" style="background:var(--ok)" onclick="won()">نعم، صحيح! 🎉</button><button class="btn r" onclick="wrong(${i})">لا، أخطأت</button>`};
+  render();return;
+ }
+ S.out.has(i)?S.out.delete(i):S.out.add(i);render();
+}
+function won(){S.modal={e:"🏆",t:"أحسنت! فزت!",p:"عرفت الشخصية بنجاح",b:`<button class="btn" onclick="again()">جولة جديدة</button><button class="btn g" onclick="home()">الأقسام</button>`};render()}
+function wrong(i){S.out.add(i);S.guess=false;S.modal={e:"😅",t:"تخمين خاطئ",p:"تم شطب البطاقة، والدور على خصمك الآن",b:`<button class="btn" onclick="S.modal=null;render()">متابعة</button>`};render()}
+const CW="أسد,نمر,فيل,زرافة,قرد,ثعلب,ذئب,دب,حصان,جمل,بقرة,خروف,ماعز,ديك,دجاجة,بطة,نسر,صقر,بومة,غراب,حمامة,عصفور,ببغاء,طاووس,نحلة,نملة,عنكبوت,فراشة,ذبابة,بعوضة,عقرب,ثعبان,تمساح,سلحفاة,ضفدع,سمكة,قرش,حوت,دلفين,أخطبوط,سرطان,محارة,قنفذ,سنجاب,أرنب,فأر,خفاش,غزال,كنغر,شمس,قمر,نجمة,كوكب,مجرة,سماء,غيمة,مطر,ثلج,برد,رعد,برق,عاصفة,ريح,قوس,بحر,نهر,بحيرة,شلال,جزيرة,صحراء,جبل,وادي,كهف,غابة,شجرة,وردة,عشب,نخلة,زيتون,ثمرة,بركان,زلزال,شاطئ,رمل,صخرة,ماس,ذهب,فضة,حديد,نحاس,زجاج,بيت,قصر,قلعة,برج,جسر,نفق,سور,باب,نافذة,سقف,جدار,درج,مصعد,مطبخ,غرفة,حديقة,شارع,ميدان,سوق,مسجد,كنيسة,مدرسة,جامعة,مستشفى,مكتبة,متحف,مطار,ميناء,محطة,فندق,مطعم,مقهى,مصنع,مزرعة,سجن,ملعب,سينما,مسرح,بنك,صيدلية,سيارة,طائرة,سفينة,قارب,قطار,دراجة,حافلة,شاحنة,صاروخ,غواصة,مروحية,عربة,سيف,رمح,سهم,درع,خنجر,مدفع,بندقية,قنبلة,خوذة,تاج,عرش,راية,خريطة,بوصلة,كنز,قفل,مفتاح,سلسلة,حبل,سلم,مطرقة,مسمار,منشار,فأس,مقص,إبرة,كتاب,قلم,ورقة,دفتر,مسطرة,ممحاة,لوحة,صورة,كاميرا,مرآة,ساعة,تلفاز,هاتف,حاسوب,لوحة مفاتيح,شاشة,مصباح,بطارية,كهرباء,مغناطيس,ميكروسكوب,تلسكوب,مجهر,آلة حاسبة,ساعة رملية,شمعة,نار,دخان,رماد,تفاحة,موزة,برتقالة,عنب,بطيخ,فراولة,ليمون,رمان,تمر,تين,خوخ,مشمش,جزرة,بصل,ثوم,طماطم,خيار,بطاطا,ذرة,أرز,خبز,جبن,زبدة,عسل,سكر,ملح,بيضة,حليب,قهوة,شاي,عصير,كعكة,شوكولاتة,بيتزا,شوربة,سمك,لحم,سلطة,طبيب,ممرض,معلم,طالب,شرطي,جندي,قاضي,محامي,مهندس,طيار,بحار,نجار,حداد,خياط,فلاح,صياد,طباخ,رسام,كاتب,شاعر,مغني,ممثل,لاعب,حكم,ملك,ملكة,أمير,أميرة,فارس,لص,جاسوس,ساحر,قرصان,رائد فضاء,سفير,تاجر,حارس,مدير,سائق,عين,أذن,أنف,فم,يد,قدم,قلب,عقل,عظم,دم,سن,لسان,شعر,ظفر,جلد,رأس,ظهر,كتف,ركبة,إصبع,قميص,بنطال,حذاء,قبعة,نظارة,خاتم,عقد,سوار,ساعة يد,حقيبة,جاكيت,وشاح,قفاز,حزام,فستان,عباءة,ثوب,عطر,مظلة,كرة,هدف,شبكة,سباق,فريق,بطل,كأس,ميدالية,سباحة,جري,ملاكمة,مصارعة,شطرنج,ورق,نرد,لغز,بالون,دمية,طائرة ورقية,سيرك,مهرج,حفلة,هدية,زمن,وقت,يوم,ليل,فجر,ظل,حلم,سر,حرب,سلام,حب,خوف,قوة,ذكاء,حظ,صوت,صدى,لون,رقم,حرف,كلمة,لغة,قصة,أسطورة,تاريخ,مستقبل,جائزة,ثورة,ذاكرة,سحر,شبح,تنين,جني,قزم,عملاق,روبوت,فضائي,موسيقى,غيتار,بيانو,طبل,ناي,عود,كمان,قصيدة,مسرحية,فيلم,أغنية,رقصة,مهرجان,معرض,نفط,غاز,ماء,هواء,تراب,طين,حجر,خشب,قطن,صوف,حرير,بلاستيك,سلك,أنبوب,خزان,سد,قناة,عجلة,محرك,ترس,رافعة,جرس,صافرة,منارة,خيمة,نافورة,تمثال,هرم,معبد,ضريح,مقبرة,مدينة,قرية,دولة,قارة,عاصمة,حدود,علم,جواز,تذكرة,رحلة,سفر,وطن,ميزان,مفتاح ربط,صندوق,كيس,زجاجة,كأس ماء,صحن,ملعقة,سكين,شوكة,قدر,مقلاة,فرن,ثلاجة,سرير,كرسي,طاولة,سجادة,وسادة,بطانية,ستارة,خزانة,مكنسة,صابون,فرشاة,مشط,منشفة,حوض,دش".split(",");
+let CN={st:"home",name:"",rc:"",err:""},CO=null,QC=null,GH=null;
+const CT={r:"🔴 الأحمر",b:"🔵 الأزرق"};
+function cnGen(code){let a=(+code)>>>0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const sh=v=>{for(let i=v.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};const words=sh(CW.slice()).slice(0,25),st=r()<.5?"r":"b";const key=[];for(let i=0;i<(st==="r"?9:8);i++)key.push("r");for(let i=0;i<(st==="b"?9:8);i++)key.push("b");for(let i=0;i<7;i++)key.push("n");key.push("a");return{words,key:sh(key),start:st}}
+function cnStart(){CN={st:"home",name:(CN&&CN.name)||"",rc:"",err:""};S.phase="cn";render()}
+async function coEnter(host){
+ const nm=(CN.name||"").trim().slice(0,12),code=host?String(Math.floor(1000+Math.random()*9000)):(CN.rc||"");
+ if(!nm){CN.err="اكتب اسمك أولاً";render();return}
+ if(code.length!==4){CN.err="اكتب رمزًا من 4 أرقام";render();return}
+ CN.err="";let rm=null;try{rm=await claude.use("room")}catch(e){}
+ if(!rm){CN.err="الغرفة غير متاحة: افتح اللعبة وأنت مسجّل الدخول في Claude.";render();return}
+ try{QC=await rm.join("c"+code)}catch(e){CN.err="تعذّر دخول الغرفة";render();return}
+ CO={code,host,name:nm,team:null,spy:false,ph:"lobby",peers:[],pl:[],words:null,rc:null,turn:null,win:null,asn:false,clue:null,key:null,left:{r:0,b:0},msg:""};GH=null;
+ QC.onPeers(c=>{CO.peers=c.peers;ro()});
+ QC.on("st",m=>{if(!m.isMe&&!CO.host)coApply(m.data||{})});
+ QC.on("key",m=>{const d=m.data||{};if(d.to===mid&&!CO.host){CO.key=d.key;ro()}});
+ QC.on("rev",m=>{if(CO.host&&m.data)coProc(m.data.id,m.data.i)});
+ QC.on("endt",m=>{if(CO.host&&m.data)coEndT(m.data.id)});
+ QC.on("clue",m=>{if(CO.host&&m.data)coClue(m.data.id,m.data.t)});
+ coPres();ro();
+}
+function coPres(){QC.presence({id:mid,name:CO.name,team:CO.team,spy:CO.spy})}
+function coRoster(){const m=new Map();(CO.peers||[]).forEach(p=>{if(p.presence&&p.presence.id)m.set(p.presence.id,p.presence)});m.set(mid,{id:mid,name:CO.name,team:CO.team,spy:CO.spy});return[...m.values()]}
+function coPick(t){CO.team=t;CO.spy=false;CO.msg="";coPres();ro()}
+function coSpy(){if(!CO.spy&&coRoster().some(p=>p.id!==mid&&p.team===CO.team&&p.spy)){CO.msg="فريقك لديه جاسوس بالفعل";ro();return}CO.spy=!CO.spy;CO.msg="";coPres();ro()}
+function coLeave(){try{QC.leave()}catch(e){}QC=null;CO=null;GH=null;S.modal=null;hub()}
+const gl=t=>GH.key.filter((k,j)=>k===t&&!GH.rev[j]).length;
+function coSnap(){return{ph:"play",words:GH.words,rc:GH.rev.map((r,i)=>r?GH.key[i]:null),turn:GH.turn,win:GH.win,asn:GH.asn,clue:GH.clue,pl:GH.pl,start:GH.start,left:{r:gl("r"),b:gl("b")},key:GH.win?GH.key:null}}
+function cobc(){const d=coSnap();coApply(d);QC.emit("st",d)}
+function coApply(d){const was=CO.win;CO.ph=d.ph;
+ if(d.ph==="lobby"){Object.assign(CO,{words:null,rc:null,win:null,asn:false,clue:null,key:null,pl:[],turn:null});S.modal=null;ro();return}
+ Object.assign(CO,{words:d.words,rc:d.rc,turn:d.turn,win:d.win,asn:d.asn,clue:d.clue,pl:d.pl||[],start:d.start,left:d.left});if(d.key)CO.key=d.key;
+ if(d.win&&!was)S.modal={e:d.asn?"☠️":"🏆",t:"فاز الفريق "+CT[d.win]+"!",p:d.asn?"الفريق الآخر كشف كلمة القاتل":"",b:(CO.host?`<button class="btn" onclick="coAgain()">جولة جديدة</button>`:"")+`<button class="btn g" onclick="S.modal=null;render()">عرض اللوحة</button>`};
+ ro()}
+function coStart(){const ps=coRoster().filter(p=>p.team);const ok=t=>ps.filter(p=>p.team===t&&p.spy).length===1&&ps.filter(p=>p.team===t&&!p.spy).length>=1;if(!ok("r")||!ok("b"))return;
+ const g=cnGen(Math.floor(Math.random()*1e9));GH={...g,rev:Array(25).fill(false),turn:g.start,win:null,asn:false,clue:null,pl:ps.map(p=>({id:p.id,name:p.name,team:p.team,spy:!!p.spy}))};
+ CO.key=null;GH.pl.forEach(p=>{if(!p.spy)return;if(p.id===mid)CO.key=GH.key;else QC.emit("key",{to:p.id,key:GH.key})});cobc()}
+function coAgain(){GH=null;const d={ph:"lobby"};coApply(d);QC.emit("st",d)}
+function coProc(id,i){const p=GH&&GH.pl.find(x=>x.id===id);if(!p||GH.win||p.spy||p.team!==GH.turn||GH.rev[i])return;GH.rev[i]=true;const k=GH.key[i],t=GH.turn;
+ if(k==="a"){GH.win=t==="r"?"b":"r";GH.asn=true}else if(gl("r")===0)GH.win="r";else if(gl("b")===0)GH.win="b";else if(k!==t){GH.turn=t==="r"?"b":"r";GH.clue=null}cobc()}
+function coEndT(id){const p=GH&&GH.pl.find(x=>x.id===id);if(!p||GH.win||p.spy||p.team!==GH.turn)return;GH.turn=GH.turn==="r"?"b":"r";GH.clue=null;cobc()}
+function coClue(id,t){const p=GH&&GH.pl.find(x=>x.id===id);if(!p||GH.win||!p.spy||p.team!==GH.turn)return;GH.clue=String(t||"").slice(0,40);cobc()}
+function coCan(){const me=CO.pl.find(p=>p.id===mid);return CO.ph==="play"&&!CO.win&&!!me&&!me.spy&&me.team===CO.turn}
+function coTap(i){if(!coCan()||CO.rc[i])return;S.modal={e:"🔍",t:"كشف «"+CO.words[i]+"»؟",p:"تأكدوا من اتفاق الفريق",b:`<button class="btn" onclick="coReveal(${i})">اكشف</button><button class="btn g" onclick="S.modal=null;render()">إلغاء</button>`};render()}
+function coReveal(i){S.modal=null;if(CO.host)coProc(mid,i);else{QC.emit("rev",{id:mid,i});render()}}
+function coEnd(){if(!coCan())return;if(CO.host)coEndT(mid);else QC.emit("endt",{id:mid})}
+function coSend(){const e=document.getElementById("qi"),t=e.value.trim().slice(0,40);if(!t)return;if(CO.host)coClue(mid,t);else QC.emit("clue",{id:mid,t});e.value=""}
+const coMem=(L,t,full)=>L.filter(p=>p.team===t).map(p=>`<div>${p.spy?"🕵️":"🙂"} ${esc(p.name)}${p.id===mid?" (أنت)":""}</div>`).join("")||"<div style='color:var(--mut)'>لا أحد بعد</div>";
+function cnView(){
+ const back=`<div class="bar"><button class="btn g" onclick="${CO?"coLeave()":"hub()"}">→ ${CO?"خروج":"الألعاب"}</button><b>🔐 كود نيمز${CO&&CO.ph!=="lobby"?" · "+CO.code:""}</b></div><div class="rot msg">🔄 دوّر جوالك بشكل أفقي لتجربة أفضل</div>`;
+ if(!CO)return back+`${CN.err?`<div class="msg">${CN.err}</div>`:""}<div class="row"><input placeholder="اسمك" maxlength="12" value="${esc(CN.name)}" oninput="CN.name=this.value"></div><div class="row"><button class="btn" onclick="coEnter(true)">➕ إنشاء غرفة</button></div><div class="msg" style="margin-top:14px">أو انضم برمز صديقك</div><div class="row"><input inputmode="numeric" maxlength="4" placeholder="الرمز" value="${CN.rc}" oninput="CN.rc=this.value.replace(/[^0-9]/g,'')"><button class="btn" onclick="coEnter(false)">انضمام</button></div><details style="margin-top:16px"><summary>📖 طريقة اللعب</summary><ul><li>فريقان، ولكل فريق جاسوس واحد يرى ألوان الكلمات</li><li>الجاسوس يكتب تلميحًا بكلمة ورقم، وفريقه يكشف الكلمات</li><li>الخطأ ينهي الدور، وكلمة القاتل ☠️ تخسّر الفريق</li></ul></details>`;
+ const top=`<div class="msg plate">رمز الغرفة: ${CO.code}</div>`;
+ if(CO.ph==="lobby"){const R=coRoster(),un=R.filter(p=>!p.team);
+  const col=t=>{const mine=CO.team===t;return `<div class="col ${t}"><h3>${CT[t]}</h3>${coMem(R,t)}${mine?`<button class="btn g" style="margin-top:8px;width:100%" onclick="coSpy()">${CO.spy?"إلغاء الجاسوس":"🕵️ كن الجاسوس"}</button>`:`<button class="btn" style="margin-top:8px;width:100%" onclick="coPick('${t}')">انضم</button>`}</div>`};
+  const okT=t=>R.filter(p=>p.team===t&&p.spy).length===1&&R.filter(p=>p.team===t&&!p.spy).length>=1,can=okT("r")&&okT("b");
+  const ctr=top+(CO.msg?`<div class="msg">${CO.msg}</div>`:"")+(un.length?`<div class="msg">بانتظار اختيار فريق: ${un.map(p=>esc(p.name)).join("، ")}</div>`:"")+(CO.host?`<div class="row"><button class="btn" ${can?"":"disabled"} onclick="coStart()">ابدأ اللعبة</button></div>${can?"":`<div class="msg" style="margin-top:10px">كل فريق يحتاج جاسوسًا ولاعبًا واحدًا على الأقل</div>`}`:`<div class="msg">بانتظار المضيف ليبدأ اللعبة...</div>`);
+  return back+`<div class="cnp lob">${col("b")}<div class="mid">${ctr}</div>${col("r")}</div>`;}
+ const me=CO.pl.find(p=>p.id===mid),key=CO.key;
+ const card=i=>{const rv=CO.rc[i],c=rv||(key?key[i]:null),cls=rv?"k-"+rv:(c?"kk-"+c:"");return `<button class="c w ${cls}" ${coCan()&&!rv?`onclick="coTap(${i})"`:""}><span class="n">${CO.words[i]}</span></button>`};
+ const mini=t=>`<div class="col ${t}" style="min-height:0;font-size:13px"><b>${CT[t]} · ${CO.left[t]}</b>${coMem(CO.pl,t)}</div>`;
+ const spyTurn=me&&me.spy&&me.team===CO.turn&&!CO.win;
+ const stat=`<div class="msg t-${CO.win||CO.turn}">${CO.win?"انتهت اللعبة":"الدور: "+CT[CO.turn]} · ${me?(me.spy?"أنت جاسوس "+CT[me.team]:"أنت في "+CT[me.team]):"أنت متفرج"}</div><div class="msg clue">${CO.clue?"💬 التلميح: "+esc(CO.clue):"بانتظار تلميح الجاسوس"}</div>`;
+ const ctl=(spyTurn?`<div class="row"><input id="qi" placeholder="تلميحك: كلمة ورقم" maxlength="40" onkeydown="if(event.key==='Enter')coSend()"><button class="btn" onclick="coSend()">إرسال</button></div>`:"")+(coCan()?`<div class="row"><button class="btn g" onclick="coEnd()">⏭️ إنهاء الدور</button></div>`:"")+(CO.win&&CO.host?`<div class="row"><button class="btn" onclick="coAgain()">جولة جديدة</button></div>`:"");
+ return back+`<div class="cnp">${mini("b")}<div class="mid">${stat}<div class="grid">${CO.words.map((w,i)=>card(i)).join("")}</div>${ctl}</div>${mini("r")}</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
