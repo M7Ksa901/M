@@ -100,6 +100,11 @@ body{font-size:17px}.wrap{max-width:960px;padding-left:10px;padding-right:10px}
 @media(orientation:landscape){.g6 .c{min-height:78px}.g6 .c .e{font-size:32px}.g6 .c .n{font-size:14px}}
 .btn{padding:13px 20px;font-size:17px;border-radius:14px}input{font-size:18px;padding:13px 14px}.msg{font-size:17px;padding:14px}
 .hc{min-height:130px}.hc b{font-size:22px}.hc .e{font-size:52px}.chip{font-size:16px;padding:9px 16px}.w .n{font-size:14px}
+body{font-size:18px}.wrap{padding-left:6px;padding-right:6px}
+.cat{padding:34px 10px}.cat b{font-size:25px}.cat span.e{font-size:62px}
+.g6{gap:6px}.g6 .c{min-height:100px;padding:6px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center}.g6 .c .e{font-size:36px}.g6 .c .n{font-size:12.5px;line-height:1.15;word-break:break-word}
+@media(orientation:landscape){.g6 .c{min-height:96px}.g6 .c .e{font-size:40px}.g6 .c .n{font-size:15px}}
+@media(min-width:900px){.wrap{zoom:1.4}}@media(min-width:1300px){.wrap{zoom:1.8}}@media(min-width:1800px){.wrap{zoom:2.2}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -179,7 +184,7 @@ function mafiaView(){
  return h;
 }
 function hub(){M=null;S={cat:null,phase:"hub",pick:null,secret:null,out:new Set(),guess:false,modal:null};render()}
-function hubView(){return `<div class="top"><h1>🎮 ركن الألعاب</h1>${pfBadge()}</div><p class="sub">اختر لعبتك</p><div class="hub"><button class="hc cn" onclick="cnStart()"><span class="e">🔐</span><div><b>كود نيمز</b><small>فريقان · جواسيس · أونلاين</small></div></button><button class="hc gs" onclick="home()"><span class="e">🕵️</span><div><b>خمّن من هو؟</b><small>أسئلة نعم أو لا · أونلاين</small></div></button><div class="hc mf"><div class="mt"><span class="e">🔪</span><div><b>مافيا</b><small>اختر طريقة اللعب</small></div></div><div class="two"><button class="btn" onclick="mfStart()">📱 بجهاز واحد</button><button class="btn" onclick="S.phase='xlobby';render()">🌃 أونلاين</button></div></div><button class="hc br" onclick="brStart()"><span class="e">🤫</span><div><b>برا السالفة</b><small>اكشف المخادع · بجهاز واحد</small></div></button></div><p class="sub" style="margin-top:22px;font-size:13px">رقم النسخة: 1-12-ب</p>`}
+function hubView(){return `<div class="top"><h1>🎮 ركن الألعاب</h1>${pfBadge()}</div><p class="sub">اختر لعبتك</p><div class="hub"><button class="hc cn" onclick="cnStart()"><span class="e">🔐</span><div><b>كود نيمز</b><small>فريقان · جواسيس · أونلاين</small></div></button><button class="hc gs" onclick="home()"><span class="e">🕵️</span><div><b>خمّن من هو؟</b><small>أسئلة نعم أو لا · أونلاين</small></div></button><div class="hc mf"><div class="mt"><span class="e">🔪</span><div><b>مافيا</b><small>اختر طريقة اللعب</small></div></div><div class="two"><button class="btn" onclick="mfStart()">📱 بجهاز واحد</button><button class="btn" onclick="S.phase='xlobby';render()">🌃 أونلاين</button></div></div><button class="hc br" onclick="brStart()"><span class="e">🤫</span><div><b>برا السالفة</b><small>اكشف المخادع · بجهاز واحد</small></div></button></div><p class="sub" style="margin-top:22px;font-size:13px">رقم النسخة: 1-12-ج</p>`}
 const XR={m:"🔪 مافيا",d:"💉 طبيب",p:"👮 شرطي",v:"🗳️ سياسي",c:"🙂 مواطن"};
 const XP={lobby:"⏳ الانتظار",night:"🌙 الليل",day:"☀️ النقاش",vote:"🗳️ التصويت",def:"🎤 الدفاع الأخير",lynch:"⚖️ حكم الإعدام",end:"🏁 انتهت"};
 let X=null,Q=null,H={},xt=null;
